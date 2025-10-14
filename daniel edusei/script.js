@@ -60,6 +60,22 @@
           document.getElementById(targetTab + '-content').classList.add('active');
       });
   });
+  
+  
+function toggleText() {
+    const moreText = document.getElementById("more-text");
+    const btn = document.querySelector(".show-more-btn");
+
+    if (moreText.style.display === "none" || moreText.style.display === "") {
+        moreText.style.display = "inline";
+        btn.textContent = "Show less";
+    } else {
+        moreText.style.display = "none";
+        btn.textContent = "Show more";
+    }
+}
+
+
 
   // Gallery Items Click Functionality
   const galleryItems = document.querySelectorAll('.gallery-item, .video-item');
@@ -91,6 +107,36 @@
           // Here you would implement the logic to show different gallery pages
           console.log(`Showing gallery page ${index + 1}`);
       });
+  });
+
+ 
+  function toggleLifeLawText() {
+      const moreText = document.getElementById("life-law-more");
+      const btn = document.querySelector(".life-law-btn");
+  
+      if (moreText.style.display === "none" || moreText.style.display === "") {
+          moreText.style.display = "block";
+          btn.textContent = "Show less";
+      } else {
+          moreText.style.display = "none";
+          btn.textContent = "Learn more";
+      }
+  }
+  
+  
+
+  // Close modal when clicking outside of it
+  document.getElementById('lifeLawModal').addEventListener('click', function(e) {
+      if (e.target === this) {
+          closeModal();
+      }
+  });
+
+  // Close modal with Escape key
+  document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+          closeModal();
+      }
   });
 
   // Smooth scrolling for navigation links
